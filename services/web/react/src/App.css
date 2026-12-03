@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+body {
+    @apply text-gray-50;
+    @apply bg-gray-950;
+}
+
+h1 {
+    @apply text-4xl;
+}
+
+button {
+    @apply bg-gray-700;
+    @apply rounded-xs;
+    @apply p-2;
+}
+button:hover {
+    @apply bg-gray-600;
+}
+button:focus,
+button:focus-visible {
+    @apply outline-1;
+}
