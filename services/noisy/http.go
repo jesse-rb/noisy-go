@@ -16,6 +16,7 @@ func NewServeMux(h *HTTPHandler) http.Handler {
 
 	mux.HandleFunc("/random_string", h.RandomStringHandler)
 	mux.HandleFunc("/random_image", h.RandomImageHandler)
+	mux.HandleFunc("/random_image_gray_scale", h.RandomImageGrayScaleHandler)
 
 	return mux
 }
@@ -66,7 +67,26 @@ func (h *HTTPHandler) RandomStringHandler(w http.ResponseWriter, r *http.Request
 }
 
 func (h *HTTPHandler) RandomImageHandler(w http.ResponseWriter, r *http.Request) {
-	data, err := h.Service.RandomImageData(5, 5)
+	data, err := h.Service.RandomImageData(8, 8)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	response, err := util.RGBAToPNGBytes(data)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	err = util.WritePNG(w, response)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func (h *HTTPHandler) RandomImageGrayScaleHandler(w http.ResponseWriter, r *http.Request) {
+	data, err := h.Service.RandomImageDataGrayScale(8, 8)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		return

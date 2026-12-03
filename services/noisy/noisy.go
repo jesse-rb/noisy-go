@@ -72,3 +72,28 @@ func (s Service) RandomImageData(width int, height int) (*image.RGBA, error) {
 
 	return img, nil
 }
+
+func (s Service) RandomImageDataGrayScale(width int, height int) (*image.RGBA, error) {
+	buf := make([]byte, width*height)
+	_, err := rand.Read(buf)
+	if err != nil {
+		return nil, err
+	}
+
+	img := image.NewRGBA(image.Rect(0, 0, width, height))
+
+	// Fill pixels using the data
+	for i := 0; i < width*height; i++ {
+		x := i % width
+		y := i / width
+
+		r := buf[i]
+		g := r
+		b := r
+
+		rgb := color.RGBA{r, g, b, 255}
+		img.Set(x, y, rgb)
+	}
+
+	return img, nil
+}
